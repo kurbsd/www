@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KurBSD</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.6;
+            color: #000;
+            background: #fff;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 3px solid #000;
+            margin-bottom: 30px;
+        }
+
+        .logo-ascii {
+            font-size: 0.8rem;
+            white-space: pre;
+            font-weight: bold;
+            color: #8b0000;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        nav {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f0f0f0;
+            border: 2px solid #000;
+        }
+
+        nav a {
+            color: #00008b;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+            color: #8b0000;
+        }
+
+        .announcement {
+            background: #fffacd;
+            border: 2px solid #000;
+            padding: 15px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .announcement a {
+            color: #8b0000;
+            text-decoration: underline;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            margin: 30px 0 15px 0;
+            font-weight: bold;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin: 20px 0 10px 0;
+            font-weight: bold;
+        }
+
+        p {
+            margin: 10px 0;
+            text-align: justify;
+        }
+
+        .section {
+            margin: 30px 0;
+        }
+
+        ul, ol {
+            margin: 10px 0 10px 40px;
+        }
+
+        li {
+            margin: 5px 0;
+        }
+
+        a {
+            color: #00008b;
+            text-decoration: underline;
+        }
+
+        a:hover {
+            color: #8b0000;
+        }
+
+        .feature-list {
+            list-style: square;
+        }
+
+        .download-box {
+            background: #f5f5f5;
+            border: 2px solid #000;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .code-block {
+            background: #f0f0f0;
+            border: 1px solid #000;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border: 2px solid #000;
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #e0e0e0;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 3px solid #000;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        footer a {
+            color: #00008b;
+        }
+
+        .quote-box {
+            border-left: 4px solid #8b0000;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #333;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 30px 0;
+        }
+
+        .mirror-list {
+            font-size: 0.9rem;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .file-listing {
+            background: #f9f9f9;
+            border: 1px solid #000;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+
+        .file-listing a {
+            display: block;
+            padding: 5px;
+            text-decoration: none;
+        }
+
+        .file-listing a:hover {
+            background: #e0e0e0;
+            text-decoration: underline;
+        }
+
+        .warning-box {
+            background: #ffe0e0;
+            border: 2px solid #8b0000;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .warning-box strong {
+            color: #8b0000;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .logo-ascii {
+                font-size: 0.5rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            nav a {
+                display: block;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-ascii">
+  _  __          ____   _____ _____  
+ | |/ /         |  _ \ / ____|  __ \ 
+ | ' /_   _ _ __| |_) | (___ | |  | |
+ |  <| | | | '__|  _ < \___ \| |  | |
+ | . \ |_| | |  | |_) |____) | |__| |
+ |_|\_\__,_|_|  |____/|_____/|_____/ 
+        </div>
+        <h1>KurBSD</h1>
+        <p class="tagline">Free, functional, and secure.</p>
+        <nav>
+            <a href="#" onclick="showPage('home'); return false;">Home</a>
+            <a href="#" onclick="showPage('download'); return false;">Download</a>
+            <a href="#" onclick="showPage('toolchain'); return false;">Toolchain</a>
+            <a href="#" onclick="showPage('cvs'); return false;">CVS</a>
+            <a href="#" onclick="showPage('documentation'); return false;">Documentation</a>
+            <a href="#" onclick="showPage('support'); return false;">Support</a>
+            <a href="#" onclick="showPage('contact'); return false;">Contact</a>
+            <a href="#" onclick="showPage('donate'); return false;">Donate</a>
+        </nav>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <div class="announcement">
+            <!-- <strong>Jan 15, 2025:</strong> KurBSD 7.2 released. <a href="#" onclick="showPage('download'); return false;">Download now</a> or read the <a href="#">changelog</a>. -->
+        </div>
+
+        <div class="section">
+            <h2>About KurBSD</h2>
+            <p>
+                The KurBSD project produces a FREE, multi-platform 4.4BSD-based UNIX-like operating system. 
+                Our efforts emphasize portability, standardization, correctness, proactive security and integrated cryptography.
+            </p>
+            <p>
+                KurBSD is developed entirely by volunteers as a fork of the FreeBSD operating system. The project is coordinated 
+                from Belgium. We strive to maintain the highest standards of security and code correctness.
+            </p>
+            
+            <div class="quote-box">
+                "Only two things are infinite, the universe and human stupidity, and I'm not sure about the former." 
+                — Albert Einstein
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Features</h2>
+            <p>KurBSD includes many security and performance enhancements not found in the base FreeBSD distribution:</p>
+            
+            <ul class="feature-list">
+                <li><strong>W^X enforcement:</strong> Write XOR Execute memory protection throughout the system</li>
+                <li><strong>ASLR:</strong> Address Space Layout Randomization for all binaries</li>
+                <li><strong>pledge() system call:</strong> Restrict system operations available to programs</li>
+                <li><strong>unveil() system call:</strong> Restrict filesystem access for applications</li>
+                <li><strong>Secure by default:</strong> Minimal services enabled in default installation</li>
+                <li><strong>Integrated cryptography:</strong> Full-disk encryption, LibreSSL, and OpenSSH included</li>
+                <li><strong>Modern toolchain:</strong> Up-to-date compiler and development tools</li>
+                <li><strong>Performance optimizations:</strong> Enhanced kernel and userland efficiency</li>
+                <li><strong>Proactive security:</strong> Regular audits and rapid security response</li>
+            </ul>
+
+            <h3>Supported Platforms</h3>
+            <p>KurBSD 7.2 runs on the following platforms:</p>
+            <ul>
+                <li>amd64 (x86-64)</li>
+                <li>i386 (x86)</li>
+                <li>arm64 (AArch64)</li>
+                <li>riscv64 (RISC-V)</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <div class="section">
+            <h2>Project Goals</h2>
+            <ol>
+                <li>Provide a free, unrestricted operating system</li>
+                <li>Maintain the highest standards of security</li>
+                <li>Ensure code correctness and quality</li>
+                <li>Support modern hardware and standards</li>
+                <li>Remain compatible with FreeBSD wherever possible</li>
+                <li>Foster an open and welcoming community</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- DOWNLOAD PAGE -->
+    <div id="download" class="page">
+        <div class="section">
+            <h2>Download KurBSD</h2>
+            
+            <div class="warning-box">
+                <strong>IMPORTANT:</strong> Always verify your download using the SHA256 checksums and signify signatures. 
+                Never install KurBSD from an unverified source.
+            </div>
+
+            <h3>Current Release: KurBSD 7.2</h3>
+            <p><strong>Release Date:</strong> January 15, 2025</p>
+            <p><strong>Kernel Version:</strong> 7.2-RELEASE</p>
+            <p><strong>Support Period:</strong> Until KurBSD 7.4 release (approximately 12 months)</p>
+
+            <div class="download-box">
+                <h3>Installation Images</h3>
+                <p>Choose the appropriate installation image for your system:</p>
+                
+                <h4>amd64 (x86-64) Architecture</h4>
+                <div class="file-listing">
+                    <a href="#">install72-amd64.iso (450 MB)</a>
+                    <a href="#">install72-amd64-mini.iso (50 MB) - Network install</a>
+                    <a href="#">install72-amd64-memstick.img (480 MB) - USB image</a>
+                    <a href="#">SHA256 - Checksums</a>
+                    <a href="#">SHA256.sig - Signature file</a>
+                </div>
+
+                <h4>i386 (x86) Architecture</h4>
+                <div class="file-listing">
+                    <a href="#">install72-i386.iso (420 MB)</a>
+                    <a href="#">install72-i386-mini.iso (48 MB) - Network install</a>
+                    <a href="#">SHA256</a>
+                    <a href="#">SHA256.sig</a>
+                </div>
+
+                <h4>arm64 (AArch64) Architecture</h4>
+                <div class="file-listing">
+                    <a href="#">install72-arm64.iso (440 MB)</a>
+                    <a href="#">install72-arm64-mini.iso (49 MB) - Network install</a>
+                    <a href="#">SHA256</a>
+                    <a href="#">SHA256.sig</a>
+                </div>
+
+                <h4>riscv64 Architecture</h4>
+                <div class="file-listing">
+                    <a href="#">install72-riscv64.iso (435 MB)</a>
+                    <a href="#">SHA256</a>
+                    <a href="#">SHA256.sig</a>
+                </div>
+            </div>
+
+            <h3>Verification</h3>
+            <p>Verify the integrity of your download using signify(1):</p>
+            <div class="code-block">$ signify -C -p /etc/signify/kurbsd-72-base.pub -x SHA256.sig install72-amd64.iso</div>
+            
+            <p>On systems without signify, you can verify using SHA256:</p>
+            <div class="code-block">$ sha256sum -c SHA256
+install72-amd64.iso: OK</div>
+
+            <h3>Creating Installation Media</h3>
+            
+            <h4>On Unix-like Systems (Linux, FreeBSD, macOS)</h4>
+            <p>For ISO images on CD/DVD:</p>
+            <div class="code-block"># cdrecord -v dev=/dev/cd0 install72-amd64.iso</div>
+
+            <p>For USB drives using dd:</p>
+            <div class="code-block"># dd if=install72-amd64.iso of=/dev/sdX bs=1M status=progress
+# sync</div>
+
+            <p><strong>Warning:</strong> Replace /dev/sdX with your actual USB device. This will destroy all data on the device.</p>
+
+            <h4>On Windows</h4>
+            <p>Use <a href="#">Rufus</a> or <a href="#">Etcher</a> to create a bootable USB drive from the ISO image.</p>
+
+            <h3>FTP/HTTP Mirrors</h3>
+            <p>Select a mirror close to your location for best download speeds:</p>
+            
+            <table>
+                <tr>
+                    <th>Location</th>
+                    <th>Host</th>
+                    <th>Protocols</th>
+                    <th>Updated</th>
+                </tr>
+                <tr>
+                    <td>Belgium (Primary)</td>
+                    <td><a href="#">ftp.kurbsd.org</a></td>
+                    <td>HTTP, HTTPS, FTP</td>
+                    <td>Hourly</td>
+                </tr>
+                <tr>
+                    <td>USA, California</td>
+                    <td><a href="#">ftp3.usa.kurbsd.org</a></td>
+                    <td>HTTP, HTTPS</td>
+                    <td>Every 6h</td>
+                </tr>
+                <tr>
+                    <td>USA, New York</td>
+                    <td><a href="#">ftp5.usa.kurbsd.org</a></td>
+                    <td>HTTP, HTTPS, FTP</td>
+                    <td>Every 3h</td>
+                </tr>
+                <tr>
+                    <td>Germany, Frankfurt</td>
+                    <td><a href="#">ftp.eu.kurbsd.org</a></td>
+                    <td>HTTP, HTTPS, FTP</td>
+                    <td>Every 3h</td>
+                </tr>
+                <tr>
+                    <td>Netherlands, Amsterdam</td>
+                    <td><a href="#">ftp2.eu.kurbsd.org</a></td>
+                    <td>HTTP, HTTPS</td>
+                    <td>Every 6h</td>
+                </tr>
+                <tr>
+                    <td>United Kingdom, London</td>
+                    <td><a href="#">ftp.uk.kurbsd.org</a></td>
+                    <td>HTTP, HTTPS</td>
+                    <td>Every 6h</td>
+                </tr>
+                <tr>
+                    <td>Japan, Tokyo</td>
+                    <td><a href="#">ftp.jp.kurbsd.org</a></td>
+                    <td>HTTP, HTTPS</td>
+                    <td>Daily</td>
+                </tr>
+                <tr>
+                    <td>Australia, Sydney</td>
+                    <td><a href="#">ftp.au.kurbsd.org</a></td>
+                    <td>HTTP, HTTPS</td>
+                    <td>Daily</td>
+                </tr>
+                <tr>
+                    <td>Brazil, São Paulo</td>
+                    <td><a href="#">ftp.br.kurbsd.org</a></td>
+                    <td>HTTP, HTTPS</td>
+                    <td>Every 12h</td>
+                </tr>
+            </table>
+
+            <h3>Upgrade Instructions</h3>
+            <p>If you are upgrading from KurBSD 7.1, you can use sysupgrade(8):</p>
+            <div class="code-block"># sysupgrade</div>
+
+            <p>For manual upgrades, see the <a href="#">upgrade guide</a>.</p>
+
+            <h3>Old Releases</h3>
+            <p>Previous releases are available on the FTP archive:</p>
+            <ul>
+                <li><a href="#">KurBSD 7.1</a> (Released: July 1, 2024)</li>
+                <li><a href="#">KurBSD 7.0</a> (Released: January 1, 2024)</li>
+                <li><a href="#">KurBSD 6.9</a> (Released: July 1, 2023)</li>
+                <li><a href="#">All releases</a></li>
+            </ul>
+
+            <h3>Source Code</h3>
+            <p>The complete KurBSD source code is available via CVS and Git:</p>
+            <div class="code-block"># Anonymous CVS
+$ cvs -d anoncvs@anoncvs.kurbsd.org:/cvs checkout -rKURBSD_7_2 src
+
+# Git mirror
+$ git clone https://github.com/kurbsd/src.git
+$ cd src
+$ git checkout KURBSD_7_2</div>
+
+            <p>See the <a href="#">AnonCVS documentation</a> for more information.</p>
+        </div>
+    </div>
+
+    <!-- TOOLCHAIN PAGE -->
+    <div id="toolchain" class="page">
+        <div class="section">
+            <h2>Development Toolchain</h2>
+            <p>
+                KurBSD includes a modern, complete development environment with carefully selected and 
+                audited tools. Our toolchain emphasizes security, correctness, and standards compliance.
+            </p>
+
+            <h3>Compiler Suite</h3>
+            <p>KurBSD 7.2 ships with the following compilers:</p>
+            
+            <table>
+                <tr>
+                    <th>Component</th>
+                    <th>Version</th>
+                    <th>Notes</th>
+                </tr>
+                <tr>
+                    <td>Clang/LLVM</td>
+                    <td>17.0.6</td>
+                    <td>Primary system compiler</td>
+                </tr>
+                <tr>
+                    <td>GCC</td>
+                    <td>13.2.0</td>
+                    <td>Available via ports</td>
+                </tr>
+                <tr>
+                    <td>Rust</td>
+                    <td>1.75.0</td>
+                    <td>Available via ports</td>
+                </tr>
+                <tr>
+                    <td>Go</td>
+                    <td>1.22.0</td>
+                    <td>Available via ports</td>
+                </tr>
+            </table>
+
+            <h3>System Libraries</h3>
+            
+            <h4>LibreSSL</h4>
+            <p>
+                KurBSD uses LibreSSL 3.9.1 as the system cryptographic library, forked from OpenSSL 
+                with extensive security improvements and code cleanup. LibreSSL is integrated throughout 
+                the base system.
+            </p>
+            <div class="code-block">$ openssl version
+LibreSSL 3.9.1
+
+# Programming example
+$ cat > ssl_test.c << 'EOF'
+#include &lt;openssl/ssl.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    SSL_library_init();
+    printf("LibreSSL initialized\n");
+    return 0;
+}
+EOF
+$ cc -o ssl_test ssl_test.c -lssl -lcrypto
+$ ./ssl_test</div>
+
+            <h4>Standard C Library</h4>
+            <p>
+                The system C library includes numerous security enhancements and OpenBSD compatibility 
+                features including:
+            </p>
+            <ul class="feature-list">
+                <li>strlcpy(3), strlcat(3) - Safe string operations</li>
+                <li>arc4random(3) - Cryptographically secure random numbers</li>
+                <li>pledge(2), unveil(2) - System call and filesystem restrictions</li>
+                <li>explicit_bzero(3) - Guaranteed memory clearing</li>
+                <li>reallocarray(3) - Integer overflow protection</li>
+            </ul>
+
+            <h3>Build System</h3>
+            
+            <h4>BSD Make</h4>
+            <p>KurBSD uses the traditional BSD make(1) with extensions:</p>
+            <div class="code-block"># Example Makefile
+PROG=   myapp
+SRCS=   main.c util.c
+LDADD=  -lssl -lcrypto
+DPADD=  ${LIBSSL} ${LIBCRYPTO}
+
+WARNS?= 6
+CFLAGS+= -std=c99 -pedantic
+
+.include &lt;bsd.prog.mk&gt;</div>
+
+            <h4>Ports System</h4>
+            <p>Build third-party software from source using the ports tree:</p>
+            <div class="code-block"># Checkout ports tree
+$ cvs -d anoncvs@anoncvs.kurbsd.org:/cvs checkout -P ports
+
+# Build a port
+$ cd /usr/ports/lang/python3
+$ make
+$ make install
+
+# Search for ports
+$ cd /usr/ports
+$ make search key=postgresql</div>
+
+            <h3>Development Tools</h3>
+            
+            <table>
+                <tr>
+                    <th>Tool</th>
+                    <th>Version</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>make</td>
+                    <td>4.4 (BSD)</td>
+                    <td>Build automation</td>
+                </tr>
+                <tr>
+                    <td>ld.lld</td>
+                    <td>17.0.6</td>
+                    <td>LLVM linker</td>
+                </tr>
+                <tr>
+                    <td>gdb</td>
+                    <td>13.2</td>
+                    <td>Debugger</td>
+                </tr>
+                <tr>
+                    <td>ctags</td>
+                    <td>6.1.0</td>
+                    <td>Source code indexing</td>
+                </tr>
+                <tr>
+                    <td>cvs</td>
+                    <td>1.12.13</td>
+                    <td>Version control</td>
+                </tr>
+                <tr>
+                    <td>git</td>
+                    <td>2.43.0</td>
+                    <td>Version control (ports)</td>
+                </tr>
+            </table>
+
+            <h3>Language Support</h3>
+            
+            <h4>Base System</h4>
+            <ul>
+                <li>C (C99, C11, C17)</li>
+                <li>C++ (C++11, C++14, C++17, C++20)</li>
+                <li>Perl 5.38.2</li>
+            </ul>
+
+            <h4>Available via Ports</h4>
+            <ul>
+                <li>Python (2.7, 3.10, 3.11, 3.12)</li>
+                <li>Ruby (3.0, 3.1, 3.2)</li>
+                <li>PHP (8.1, 8.2, 8.3)</li>
+                <li>Java (OpenJDK 11, 17, 21)</li>
+                <li>Rust (1.75.0)</li>
+                <li>Go (1.22.0)</li>
+                <li>Node.js (18.x, 20.x)</li>
+                <li>Lua (5.1, 5.2, 5.3, 5.4)</li>
+            </ul>
+
+            <h3>Security Features</h3>
+            
+            <h4>Compiler Hardening</h4>
+            <p>Default compiler flags include security hardening:</p>
+            <div class="code-block"># Stack protection
+-fstack-protector-strong
+
+# Position Independent Executables
+-fPIE
+
+# Format string protection
+-Wformat -Wformat-security
+
+# Fortify source
+-D_FORTIFY_SOURCE=2</div>
+
+            <h4>ASLR and W^X</h4>
+            <p>
+                All binaries are compiled with Position Independent Code (PIE) and linked as Position 
+                Independent Executables (PIE) by default. The system enforces W^X (Write XOR Execute) 
+                for all memory mappings.
+            </p>
+
+            <h4>Static Analysis</h4>
+            <p>The base system is regularly analyzed with:</p>
+            <ul>
+                <li>clang static analyzer</li>
+                <li>Coverity Scan</li>
+                <li>scan-build</li>
+                <li>Custom lint tools</li>
+            </ul>
+
+            <h3>Kernel Development</h3>
+            
+            <h4>Building a Custom Kernel</h4>
+            <div class="code-block"># Configure kernel
+$ cd /usr/src/sys/amd64/conf
+$ cp GENERIC MYKERNEL
+$ vi MYKERNEL
+
+# Build kernel
+$ cd /usr/src
+$ make buildkernel KERNCONF=MYKERNEL
+
+# Install kernel
+$ make installkernel KERNCONF=MYKERNEL</div>
+
+            <h4>Kernel Debugging</h4>
+            <div class="code-block"># Enable DDB (kernel debugger)
+options DDB
+options DDB_TRACE
+
+# Remote debugging with GDB
+options GDB
+options KDB</div>
+
+            <h3>Cross Compilation</h3>
+            <p>KurBSD supports cross-compilation for all supported architectures:</p>
+            <div class="code-block"># Build for arm64 on amd64
+$ cd /usr/src
+$ make TARGET=arm64 buildworld
+$ make TARGET=arm64 buildkernel
+
+# Build cross toolchain
+$ make TARGET=riscv64 toolchain</div>
+
+            <h3>Package Development</h3>
+            
+            <h4>Creating Packages</h4>
+            <div class="code-block"># Port structure
+/usr/ports/category/portname/
+    Makefile        # Port configuration
+    distinfo        # Checksums
+    pkg-descr       # Description
+    pkg-plist       # File list
+    patches/        # Source patches
+
+# Example port Makefile
+PORTNAME=       myapp
+PORTVERSION=    1.0.0
+CATEGORIES=     devel
+MASTER_SITES=   https://example.com/dist/
+
+MAINTAINER=     you@kurbsd.org
+COMMENT=        Example application
+
+LICENSE=        BSD3CLAUSE
+
+USES=           gmake
+USE_LDCONFIG=   yes
+
+.include &lt;bsd.port.mk&gt;</div>
+
+            <h4>Testing Packages</h4>
+            <div class="code-block"># Validate port
+$ portlint
+
+# Build in clean environment
+$ make clean
+$ make package
+
+# Test installation
+$ pkg add work/pkg/myapp-1.0.0.txz</div>
+
+            <h3>Documentation Tools</h3>
+            <ul>
+                <li>mandoc - Manual page formatter and viewer</li>
+                <li>groff - Document formatting system</li>
+                <li>doxygen - Source code documentation (ports)</li>
+                <li>sphinx - Python documentation (ports)</li>
+            </ul>
+
+            <h3>Performance Analysis</h3>
+            <div class="code-block"># Profile application
+$ cc -pg -o myapp myapp.c
+$ ./myapp
+$ gprof myapp gmon.out
+
+# System tracing
+$ ktrace -d ./myapp
+$ kdump
+
+# DTrace (if enabled)
+$ dtrace -n 'syscall:::entry { @[execname] = count(); }'</div>
+
+            <h3>Additional Resources</h3>
+            <ul>
+                <li><a href="#">Porter's Handbook</a> - Complete guide to porting software</li>
+                <li><a href="#">Kernel Development Guide</a> - Kernel hacking documentation</li>
+                <li><a href="#">Security Guidelines</a> - Writing secure code</li>
+                <li><a href="#">API Reference</a> - System call and library documentation</li>
+                <li><a href="#">tech@kurbsd.org</a> - Development mailing list</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- CVS PAGE -->
+    <div id="cvs" class="page">
+        <div class="section">
+            <h2>CVS Repository Browser</h2>
+            <p>Browse the KurBSD source code repository. Select a repository and path to navigate.</p>
+
+            <div class="download-box">
+                <h3>Repository Selection</h3>
+                <form style="margin: 15px 0;">
+                    <label for="repo-select"><strong>Repository:</strong></label><br>
+                    <select id="repo-select" style="margin: 10px 0; padding: 5px; font-family: 'Courier New', monospace; width: 100%; max-width: 400px; border: 1px solid #000;">
+                        <option value="src">src - System source code</option>
+                        <option value="ports">ports - Ports collection</option>
+                        <option value="www">www - Website sources</option>
+                        <option value="xenocara">xenocara - X Window System</option>
+                    </select>
+                    <br><br>
+                    <label for="branch-select"><strong>Branch/Tag:</strong></label><br>
+                    <select id="branch-select" style="margin: 10px 0; padding: 5px; font-family: 'Courier New', monospace; width: 100%; max-width: 400px; border: 1px solid #000;">
+                        <option value="HEAD">HEAD (current)</option>
+                        <option value="KURBSD_7_2">KURBSD_7_2</option>
+                        <option value="KURBSD_7_1">KURBSD_7_1</option>
+                        <option value="KURBSD_7_0">KURBSD_7_0</option>
+                    </select>
+                </form>
+            </div>
+
+            <div class="section">
+                <h3>Current Path: <span id="current-path" style="color: #8b0000;">/src/</span></h3>
+                
+                <div class="file-listing" id="file-browser">
+                    <!-- This will be populated by backend -->
+                    <div style="padding: 10px; background: #f0f0f0; border-bottom: 1px solid #000;">
+                        <strong>Name</strong>
+                        <span style="float: right; margin-right: 150px;"><strong>Last Modified</strong></span>
+                        <span style="float: right; margin-right: 50px;"><strong>Rev</strong></span>
+                    </div>
+                    
+                    <a href="#" onclick="browseDirectory('..'); return false;">
+                        <span style="color: #00008b;">[parent directory]</span>
+                    </a>
+                    
+                    <a href="#" onclick="browseDirectory('bin'); return false;">
+                        <span style="color: #00008b;">bin/</span>
+                        <span style="float: right; color: #666;">2025-01-10 14:23</span>
+                        <span style="float: right; margin-right: 100px; color: #666;">1.142</span>
+                    </a>
+                    
+                    <a href="#" onclick="browseDirectory('etc'); return false;">
+                        <span style="color: #00008b;">etc/</span>
+                        <span style="float: right; color: #666;">2025-01-12 09:15</span>
+                        <span style="float: right; margin-right: 100px; color: #666;">1.389</span>
+                    </a>
+                    
+                    <a href="#" onclick="browseDirectory('lib'); return false;">
+                        <span style="color: #00008b;">lib/</span>
+                        <span style="float: right; color: #666;">2025-01-14 16:42</span>
+                        <span style="float: right; margin-right: 100px; color: #666;">1.521</span>
+                    </a>
+                    
+                    <a href="#" onclick="browseDirectory('sbin'); return false;">
+                        <span style="color: #00008b;">sbin/</span>
+                        <span style="float: right; color: #666;">2025-01-11 11:30</span>
+                        <span style="float: right; margin-right: 100px; color: #666;">1.298</span>
+                    </a>
+                    
+                    <a href="#" onclick="browseDirectory('sys'); return false;">
+                        <span style="color: #00008b;">sys/</span>
+                        <span style="float: right; color: #666;">2025-01-15 08:12</span>
+                        <span style="float: right; margin-right: 100px; color: #666;">1.876</span>
+                    </a>
+                    
+                    <a href="#" onclick="browseDirectory('usr.bin'); return false;">
+                        <span style="color: #00008b;">usr.bin/</span>
+                        <span style="float: right; color: #666;">2025-01-13 13:45</span>
+                        <span style="float: right; margin-right: 100px; color: #666;">1.445</span>
+                    </a>
+                    
+                    <a href="#" onclick="browseDirectory('usr.sbin'); return false;">
+                        <span style="color: #00008b;">usr.sbin/</span>
+                        <span style="float: right; color: #666;">2025-01-09 10:22</span>
+                        <span style="float: right; margin-right: 100px; color: #666;">1.334</span>
+                    </a>
+                    
+                    <a href="#" onclick="viewFile('Makefile'); return false;">
+                        <span>Makefile</span>
+                        <span style="float: right; color: #666;">2025-01-08 15:30</span>
+                        <span style="float: right; margin-right: 100px; color: #666;">1.89</span>
+                    </a>
+                    
+                    <a href="#" onclick="viewFile('README'); return false;">
+                        <span>README</span>
+                        <span style="float: right; color: #666;">2024-12-15 12:00</span>
+                        <span style="float: right; margin-right: 100px; color: #666;">1.12</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="section" id="file-content" style="display: none;">
+                <h3>File: <span id="file-name" style="color: #8b0000;"></span></h3>
+                <p>
+                    <a href="#" onclick="closeFile(); return false;">← Back to directory</a> | 
+                    <a href="#" id="download-link">Download</a> | 
+                    <a href="#" id="history-link">View History</a> | 
+                    <a href="#" id="annotate-link">Annotate</a>
+                </p>
+                
+                <div class="download-box">
+                    <strong>Revision:</strong> <span id="file-rev">1.89</span><br>
+                    <strong>Last Modified:</strong> <span id="file-date">2025-01-08 15:30:00 UTC</span><br>
+                    <strong>Author:</strong> <span id="file-author">deraadt</span><br>
+                    <strong>Size:</strong> <span id="file-size">2.3 KB</span>
+                </div>
+
+                <pre class="code-block" id="file-source" style="white-space: pre-wrap; line-height: 1.4;">
+# File content will be loaded here by backend
+# This is placeholder content
+
+.include &lt;bsd.own.mk&gt;
+
+SUBDIR= bin etc games gnu include lib libexec regress \
+        sbin share sys usr.bin usr.sbin
+
+includes:
+        cd ${.CURDIR}/include && ${MAKE} includes
+
+.include &lt;bsd.subdir.mk&gt;
+                </pre>
+            </div>
+
+            <div class="section">
+                <h3>Anonymous CVS Access</h3>
+                <p>To checkout the source code via anonymous CVS:</p>
+                <div class="code-block">$ export CVSROOT=anoncvs@anoncvs.kurbsd.org:/cvs
+$ cvs checkout -P src</div>
+
+                <h3>Available CVS Servers</h3>
+                <table>
+                    <tr>
+                        <th>Location</th>
+                        <th>Server</th>
+                        <th>Updated</th>
+                    </tr>
+                    <tr>
+                        <td>Belgium</td>
+                        <td>anoncvs@anoncvs.kurbsd.org</td>
+                        <td>Hourly</td>
+                    </tr>
+                    <tr>
+                        <td>USA</td>
+                        <td>anoncvs@anoncvs1.usa.kurbsd.org</td>
+                        <td>Every 3h</td>
+                    </tr>
+                    <tr>
+                        <td>Germany</td>
+                        <td>anoncvs@anoncvs.de.kurbsd.org</td>
+                        <td>Every 3h</td>
+                    </tr>
+                    <tr>
+                        <td>Japan</td>
+                        <td>anoncvs@anoncvs.jp.kurbsd.org</td>
+                        <td>Every 6h</td>
+                    </tr>
+                </table>
+
+                <h3>Git Mirror</h3>
+                <p>A Git mirror is also available for those who prefer Git:</p>
+                <div class="code-block">$ git clone https://github.com/kurbsd/src.git
+$ cd src
+$ git checkout KURBSD_7_2</div>
+
+                <h3>Web CVS Documentation</h3>
+                <ul>
+                    <li><a href="#">CVS Quick Reference</a></li>
+                    <li><a href="#">Setting up CVS</a></li>
+                    <li><a href="#">Tracking -current</a></li>
+                    <li><a href="#">Submitting patches</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- DOCUMENTATION PAGE -->
+    <div id="documentation" class="page">
+        <div class="section">
+            <h2>Documentation</h2>
+            <p>KurBSD documentation is available online and as manual pages on your system.</p>
+            
+            <h3>Getting Started</h3>
+            <ul>
+                <li><a href="#">Installation Guide</a> - Step-by-step installation instructions</li>
+                <li><a href="#">FAQ</a> - Frequently Asked Questions</li>
+                <li><a href="#">Manual Pages</a> - Online manual page browser</li>
+                <li><a href="#">Porter's Handbook</a> - Guide for software porting</li>
+            </ul>
+
+            <h3>System Administration</h3>
+            <div class="code-block"># Update packages
+pkg_add -u
+
+# Add a new user
+adduser
+
+# Configure network
+vi /etc/hostname.em0
+sh /etc/netstart em0</div>
+        </div>
+    </div>
+
+    <!-- SUPPORT PAGE -->
+    <div id="support" class="page">
+        <div class="section">
+            <h2>Support</h2>
+            <p>KurBSD is entirely supported by volunteers. Commercial support is not available.</p>
+            
+            <h3>Community Resources</h3>
+            <ul>
+                <li><strong>Mailing Lists:</strong> <a href="#" onclick="showPage('mail'); return false;">Subscribe</a> for help and discussion</li>
+                <li><strong>IRC:</strong> #kurbsd on irc.libera.chat</li>
+                <li><strong>Bug Reports:</strong> <a href="#">bugs@kurbsd.org</a></li>
+                <li><strong>Security Issues:</strong> <a href="#">security@kurbsd.org</a></li>
+            </ul>
+
+            <h3>Contributing</h3>
+            <p>We welcome contributions from developers, testers, and technical writers. See our <a href="#">contribution guide</a> for more information.</p>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <div class="section">
+            <h2>Contact Information</h2>
+            <p>
+                The KurBSD Project is developed entirely by volunteers. We welcome feedback, 
+                questions, and contributions from the community.
+            </p>
+
+            <div class="warning-box">
+                <strong>PLEASE NOTE:</strong> Before contacting us, check the <a href="#" onclick="showPage('documentation'); return false;">FAQ</a> 
+                and search the <a href="#">mailing list archives</a>. Many common questions are already answered there.
+            </div>
+
+            <h3>Mailing Lists</h3>
+            <p>Mailing lists are the primary method of communication for the KurBSD project.</p>
+            
+            <table>
+                <tr>
+                    <th>List</th>
+                    <th>Purpose</th>
+                    <th>Address</th>
+                </tr>
+                <tr>
+                    <td><strong>misc</strong></td>
+                    <td>General user questions and discussion</td>
+                    <td>misc@kurbsd.org</td>
+                </tr>
+                <tr>
+                    <td><strong>tech</strong></td>
+                    <td>Technical discussions, development</td>
+                    <td>tech@kurbsd.org</td>
+                </tr>
+                <tr>
+                    <td><strong>ports</strong></td>
+                    <td>Ports and packages discussion</td>
+                    <td>ports@kurbsd.org</td>
+                </tr>
+                <tr>
+                    <td><strong>bugs</strong></td>
+                    <td>Bug reports and tracking</td>
+                    <td>bugs@kurbsd.org</td>
+                </tr>
+                <tr>
+                    <td><strong>security</strong></td>
+                    <td>Security issues (PRIVATE)</td>
+                    <td>security@kurbsd.org</td>
+                </tr>
+            </table>
+
+            <p>To subscribe to a mailing list, send email to <strong>majordomo@kurbsd.org</strong> with the following in the message body:</p>
+            <div class="code-block">subscribe listname</div>
+
+            <p>Example:</p>
+            <div class="code-block">$ echo "subscribe misc" | mail majordomo@kurbsd.org</div>
+
+            <h3>Bug Reports</h3>
+            <p>
+                Before submitting a bug report, please search the <a href="#">bug database</a> to see 
+                if the issue has already been reported.
+            </p>
+            
+            <div class="download-box">
+                <h4>Reporting Bugs</h4>
+                <p>Send detailed bug reports to: <strong>bugs@kurbsd.org</strong></p>
+                <p>Include the following information:</p>
+                <ul>
+                    <li>KurBSD version (output of "uname -a")</li>
+                    <li>Hardware platform (amd64, i386, etc.)</li>
+                    <li>Detailed description of the problem</li>
+                    <li>Steps to reproduce the issue</li>
+                    <li>Expected vs. actual behavior</li>
+                    <li>Any relevant error messages or logs</li>
+                    <li>Output of dmesg (for kernel issues)</li>
+                </ul>
+            </div>
+
+            <h3>Security Issues</h3>
+            <p>
+                <strong>PRIVATE:</strong> For security vulnerabilities, please contact 
+                <a href="mailto:security@kurbsd.org">security@kurbsd.org</a>. Do NOT post 
+                security issues to public mailing lists.
+            </p>
+            <p>
+                Our security team will respond to your report and work with you to address 
+                the issue. Security advisories are published after fixes are available.
+            </p>
+
+            <h3>IRC</h3>
+            <p>Join the KurBSD community on IRC:</p>
+            <div class="code-block">Server:  irc.libera.chat
+Channel: #kurbsd</div>
+            <p>
+                The IRC channel is for real-time discussion and support. Please be patient 
+                when asking questions - developers are volunteers and may not respond immediately.
+            </p>
+
+            <h3>Social Media</h3>
+            <ul>
+                <li><strong>Mastodon:</strong> <a href="#">@kurbsd@bsd.network</a></li>
+                <li><strong>Twitter/X:</strong> <a href="#">@kurbsd</a></li>
+                <li><strong>Reddit:</strong> <a href="#">r/KurBSD</a></li>
+            </ul>
+
+            <h3>Project Leadership</h3>
+            <p>
+                KurBSD development is coordinated by a small team of core developers. 
+                For project-wide issues or inquiries, contact:
+            </p>
+            <p><strong>Project Coordinator:</strong> coordinator@kurbsd.org</p>
+
+            <h3>Commercial Inquiries</h3>
+            <p>
+                KurBSD is a non-commercial, volunteer-driven project. We do not offer 
+                commercial support, consulting, or custom development services.
+            </p>
+            <p>
+                For partnership or sponsorship inquiries, contact: <strong>partnerships@kurbsd.org</strong>
+            </p>
+
+            <h3>Press and Media</h3>
+            <p>
+                For press inquiries, interviews, or media requests, contact: <strong>press@kurbsd.org</strong>
+            </p>
+
+            <h3>Postal Address</h3>
+            <div class="code-block">The KurBSD Project
+c/o Project Coordinator
+Vrijheidslaan 123
+2000 Antwerpen
+Belgium</div>
+
+            <h3>Code of Conduct</h3>
+            <p>
+                The KurBSD community values respectful, constructive communication. Please read 
+                our <a href="#">Code of Conduct</a> before participating in project discussions.
+            </p>
+        </div>
+    </div>
+
+    <!-- DONATE PAGE -->
+    <div id="donate" class="page">
+        <div class="section">
+            <h2>Support KurBSD</h2>
+            <p>
+                KurBSD is developed entirely by volunteers who dedicate their time and expertise 
+                to creating a free, secure operating system. Your financial support helps cover 
+                essential infrastructure costs and enables continued development.
+            </p>
+
+            <div class="quote-box">
+                "Free software is a matter of liberty, not price. But maintaining infrastructure 
+                for a quality operating system requires resources." — The KurBSD Project
+            </div>
+
+            <h3>Where Your Donation Goes</h3>
+            <p>Donations to the KurBSD Project support:</p>
+            <ul class="feature-list">
+                <li>Server hosting and bandwidth costs</li>
+                <li>Mirror infrastructure worldwide</li>
+                <li>Development hardware for testing</li>
+                <li>Security audits and code reviews</li>
+                <li>Domain registration and SSL certificates</li>
+                <li>Build infrastructure and CI/CD systems</li>
+                <li>Developer travel for conferences and hackathons</li>
+                <li>Documentation and website hosting</li>
+            </ul>
+
+            <h3>Donation Methods</h3>
+
+            <div class="download-box">
+                <h4>Bank Transfer (Preferred)</h4>
+                <p>For tax-deductible donations in Europe:</p>
+                <div class="code-block">Account Name: KurBSD Foundation
+IBAN: BE71 0961 2345 6769
+BIC: GKCCBEBB
+Bank: Triodos Bank Belgium
+Reference: KurBSD Donation</div>
+            </div>
+
+            <div class="download-box">
+                <h4>PayPal</h4>
+                <p>For one-time or recurring donations via PayPal:</p>
+                <p><a href="#"><strong>Donate via PayPal</strong></a></p>
+            </div>
+
+            <div class="download-box">
+                <h4>Cryptocurrency</h4>
+                <p>We accept cryptocurrency donations:</p>
+                <div class="code-block">Bitcoin (BTC):
+bc1q8h7k9x2y3z4w5v6u7t8s9r0q1p2o3n4m5l6k7j8
+
+Ethereum (ETH):
+0x1234567890abcdef1234567890abcdef12345678
+
+Monero (XMR):
+4A1B2C3D4E5F6G7H8I9J0K1L2M3N4O5P6Q7R8S9T0U1V2W3X4Y5Z</div>
+            </div>
+
+            <div class="download-box">
+                <h4>GitHub Sponsors</h4>
+                <p>Support us via GitHub Sponsors:</p>
+                <p><a href="#"><strong>Sponsor on GitHub</strong></a></p>
+            </div>
+
+            <h3>Corporate Sponsorship</h3>
+            <p>
+                Organizations that benefit from KurBSD can become corporate sponsors. 
+                Sponsors receive public recognition and may be listed on our website.
+            </p>
+            
+            <table>
+                <tr>
+                    <th>Tier</th>
+                    <th>Annual Amount</th>
+                    <th>Benefits</th>
+                </tr>
+                <tr>
+                    <td><strong>Bronze</strong></td>
+                    <td>€500 - €2,499</td>
+                    <td>Logo on sponsors page</td>
+                </tr>
+                <tr>
+                    <td><strong>Silver</strong></td>
+                    <td>€2,500 - €9,999</td>
+                    <td>Logo on website footer + sponsors page</td>
+                </tr>
+                <tr>
+                    <td><strong>Gold</strong></td>
+                    <td>€10,000+</td>
+                    <td>Prominent logo placement + sponsors page + recognition in releases</td>
+                </tr>
+            </table>
+
+            <p>Contact <strong>partnerships@kurbsd.org</strong> for corporate sponsorship inquiries.</p>
+
+            <h3>Current Sponsors</h3>
+            <p>We gratefully acknowledge the support of our current sponsors:</p>
+            
+            <div style="border: 1px solid #000; padding: 20px; margin: 20px 0; background: #fafafa;">
+                <h4>Gold Sponsors</h4>
+                <ul>
+                    <li><strong>Example Hosting Ltd.</strong> - Infrastructure and hosting services</li>
+                </ul>
+
+                <h4>Silver Sponsors</h4>
+                <ul>
+                    <li><strong>SecureSoft GmbH</strong> - Financial support</li>
+                    <li><strong>DevTools Inc.</strong> - Development hardware</li>
+                </ul>
+
+                <h4>Bronze Sponsors</h4>
+                <ul>
+                    <li><strong>CloudNet Solutions</strong></li>
+                    <li><strong>OpenSource Advocates</strong></li>
+                    <li><strong>FreeBSD Consulting</strong></li>
+                </ul>
+            </div>
+
+            <h3>Hardware Donations</h3>
+            <p>
+                We accept hardware donations for testing and development purposes. Particularly useful:
+            </p>
+            <ul>
+                <li>Modern server hardware (amd64, arm64)</li>
+                <li>Laptops for testing power management</li>
+                <li>Network equipment (10GbE NICs, switches)</li>
+                <li>Storage devices (NVMe, SAS controllers)</li>
+                <li>RISC-V development boards</li>
+            </ul>
+            <p>Contact <strong>hardware@kurbsd.org</strong> before sending hardware.</p>
+
+            <h3>Other Ways to Contribute</h3>
+            <p>Can't donate financially? Here are other ways to support KurBSD:</p>
+            <ul class="feature-list">
+                <li><strong>Code contributions:</strong> Submit patches and improvements</li>
+                <li><strong>Documentation:</strong> Improve guides and man pages</li>
+                <li><strong>Testing:</strong> Test new releases and report bugs</li>
+                <li><strong>Ports:</strong> Maintain or create new ports</li>
+                <li><strong>Translation:</strong> Help translate documentation</li>
+                <li><strong>Advocacy:</strong> Spread the word about KurBSD</li>
+                <li><strong>Mirrors:</strong> Host a mirror server</li>
+            </ul>
+
+            <h3>Transparency</h3>
+            <p>
+                The KurBSD Project is committed to transparency. Annual financial reports 
+                are published on our website showing how donations are used.
+            </p>
+            <p><a href="#">View Financial Reports</a></p>
+
+            <h3>Tax Information</h3>
+            <p>
+                The KurBSD Foundation is registered as a non-profit organization in Belgium 
+                (Registration: BE0123.456.789). Donations may be tax-deductible depending on 
+                your jurisdiction. Consult your tax advisor for details.
+            </p>
+
+            <p style="text-align: center; margin-top: 40px; font-size: 1.1rem;">
+                <strong>Thank you for supporting KurBSD!</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- MAILING LISTS PAGE -->
+    <div id="mail" class="page">
+        <div class="section">
+            <h2>Mailing Lists</h2>
+            <p>Subscribe to our mailing lists to stay informed and participate in discussions:</p>
+            
+            <ul>
+                <li><strong>announce@kurbsd.org</strong> - Release announcements (low volume)</li>
+                <li><strong>misc@kurbsd.org</strong> - General discussion and user questions</li>
+                <li><strong>tech@kurbsd.org</strong> - Technical discussions for developers</li>
+                <li><strong>ports@kurbsd.org</strong> - Ports and packages discussion</li>
+                <li><strong>security-announce@kurbsd.org</strong> - Security advisories</li>
+            </ul>
+            
+            <p>To subscribe, send email to <strong>majordomo@kurbsd.org</strong> with "subscribe listname" in the message body.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Copyright © 1996-2025 The KurBSD Project. All rights reserved.</p>
+        <p>KurBSD is a registered trademark. FreeBSD is a trademark of The FreeBSD Foundation.</p>
+        <p>
+            <a href="#">Contact</a> | 
+            <a href="#">Privacy Policy</a> | 
+            <a href="#">Donate</a>
+        </p>
+        <p style="margin-top: 15px; font-size: 0.8rem;">
+            [<a href="#" onclick="showPage('home'); return false;">www.kurbsd.org</a>] [<a href="#" onclick="showPage('download'); return false;">ftp.kurbsd.org</a>] [<a href="#">cvs.kurbsd.org</a>]
+        </p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // CVS Browser functions - these will call your backend
+        function browseDirectory(dir) {
+            // TODO: Call backend API to get directory contents
+            // Example: fetch('/api/cvs/browse?path=' + dir)
+            console.log('Browsing directory:', dir);
+            alert('Backend needed: browseDirectory(' + dir + ')');
+        }
+
+        function viewFile(filename) {
+            // TODO: Call backend API to get file contents
+            // Example: fetch('/api/cvs/file?name=' + filename)
+            document.getElementById('file-browser').parentElement.style.display = 'none';
+            document.getElementById('file-content').style.display = 'block';
+            document.getElementById('file-name').textContent = filename;
+            console.log('Viewing file:', filename);
+        }
+
+        function closeFile() {
+            document.getElementById('file-content').style.display = 'none';
+            document.getElementById('file-browser').parentElement.style.display = 'block';
+        }
+
+        // Repository and branch selection handlers
+        document.addEventListener('DOMContentLoaded', function() {
+            const repoSelect = document.getElementById('repo-select');
+            const branchSelect = document.getElementById('branch-select');
+
+            if (repoSelect) {
+                repoSelect.addEventListener('change', function() {
+                    // TODO: Call backend API to switch repository
+                    console.log('Repository changed to:', this.value);
+                    alert('Backend needed: changeRepository(' + this.value + ')');
+                });
+            }
+
+            if (branchSelect) {
+                branchSelect.addEventListener('change', function() {
+                    // TODO: Call backend API to switch branch
+                    console.log('Branch changed to:', this.value);
+                    alert('Backend needed: changeBranch(' + this.value + ')');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
